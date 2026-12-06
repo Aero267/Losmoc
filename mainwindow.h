@@ -1,0 +1,52 @@
+#ifndef MAINWINDOW_H
+#define MAINWINDOW_H
+
+#include "visualisation\\userPanelsHeaderFiles\\logPanel.h"
+#include "visualisation\\userPanelsHeaderFiles\\graphicPanel.h"
+#include "visualisation\\userPanelsHeaderFiles\\leftToolBar.h"
+#include "visualisation\\userPanelsHeaderFiles\\upToolBar.h"
+#include "visualisation\\userPanelsHeaderFiles\\menuPanel.h"
+#include "visualisation\\userPanelsHeaderFiles\\settingsPanel.h"
+#include "visualisation\\userPanelsHeaderFiles\\itemsPanel.h"
+
+#include <QMainWindow>
+#include <QApplication>
+#include <QtGui>
+#include <Qt>
+
+QT_BEGIN_NAMESPACE
+namespace Ui {
+class MainWindow;
+}
+QT_END_NAMESPACE
+
+class MainWindow : public QMainWindow
+{
+    Q_OBJECT
+
+public:
+    explicit MainWindow(QWidget *parent = nullptr);
+    ~MainWindow() override;
+
+private:
+    Ui::MainWindow *ui;
+
+    MenuPanel *menu;
+    UpToolBar *upToolBar;
+    LeftToolBar *leftToolBar;
+
+    QWidget *mainContainer;
+    QWidget *leftWindow;
+    QWidget *centralWindow;
+    QWidget *rightWindow;
+    GraphicPanel *graphicPanel;
+
+    SettingsPanel *settings;
+    ItemsPanel *itemsPanel;
+
+    void createToolBars();
+    void createMenu();
+    void createCentralWidget();
+
+};
+#endif // MAINWINDOW_H

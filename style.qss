@@ -1,0 +1,148 @@
+/* --- Глобальные настройки --- */
+QWidget {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* --- Заголовки панелей (QLabel) --- */
+QLabel[cssClass="header"] {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    padding: 10px 0px;
+}
+
+/* --- Кнопки (включая Build all) --- */
+QPushButton {
+    background-color: #333333;
+    border: 1px solid #555555;
+    border-radius: 4px;
+    padding: 6px 12px;
+    color: #e0e0e0;
+}
+QPushButton:hover {
+    background-color: #444444;
+    border-color: #666666;
+}
+QPushButton:pressed {
+    background-color: #222222;
+}
+
+/* Акцентная кнопка "Build all" */
+QPushButton#buildButton {
+    background-color: #0e639c;
+    border: 1px solid #1177bb;
+    color: white;
+    font-weight: bold;
+}
+QPushButton#buildButton:hover {
+    background-color: #1177bb;
+}
+QPushButton#buildButton:pressed {
+    background-color: #0d5284;
+}
+
+/* --- Поля ввода (LineEdit, SpinBox, ComboBox) --- */
+QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+    background-color: #252526;
+    border: 1px solid #3e3e42;
+    border-radius: 3px;
+    padding: 4px;
+    color: #d4d4d4;
+    selection-background-color: #0e639c;
+}
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus {
+    border: 1px solid #0e639c;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+QComboBox QAbstractItemView {
+    background-color: #252526;
+    border: 1px solid #3e3e42;
+    selection-background-color: #0e639c;
+    color: #d4d4d4;
+}
+
+/* --- Списки (Элементы) --- */
+QListWidget {
+    background-color: #252526;
+    border: 1px solid #3e3e42;
+    border-radius: 4px;
+    outline: none;
+}
+QListWidget::item {
+    padding: 6px;
+    border-bottom: 1px solid #2d2d30;
+}
+QListWidget::item:selected {
+    background-color: #0e639c;
+    color: #ffffff;
+}
+QListWidget::item:hover {
+    background-color: #2a2d2e;
+}
+
+/* --- Панели инструментов (Тулбары) --- */
+QToolBar {
+    background-color: #2d2d30;
+    border: none;
+    spacing: 4px;
+    padding: 4px;
+}
+QToolButton {
+    background-color: transparent;
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: #cccccc;
+}
+QToolButton:hover {
+    background-color: #3e3e42;
+    color: #ffffff;
+}
+QToolButton:checked {
+    background-color: #0e639c;
+    color: #ffffff;
+}
+
+/* --- Меню --- */
+QMenuBar {
+    background-color: #2d2d30;
+    color: #cccccc;
+}
+QMenuBar::item:selected {
+    background-color: #3e3e42;
+}
+QMenu {
+    background-color: #252526;
+    border: 1px solid #3e3e42;
+}
+QMenu::item:selected {
+    background-color: #0e639c;
+    color: white;
+}
+
+/* --- Прочее --- */
+QGroupBox {
+    border: 1px solid #3e3e42;
+    border-radius: 6px;
+    margin-top: 15px;
+    padding-top: 15px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 5px;
+    color: #d4d4d4;
+}
+QTextEdit {
+    background-color: #1e1e1e;
+    border: 1px solid #3e3e42;
+    color: #d4d4d4;
+}
+QSplitter::handle {
+    background-color: #1e1e1e;
+}

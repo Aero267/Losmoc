@@ -1,0 +1,41 @@
+#ifndef ITEMSPANEL_H
+#define ITEMSPANEL_H
+
+#include "..\\userWidgetsHeaderFiles\\losmocListWidget.h"
+#include "..\\..\\logic\\geometryModule\\header\\primitive.h"
+
+#include <QWidget>
+#include <QPoint>
+
+class ItemsPanel: public QWidget{
+    Q_OBJECT
+public:
+    ItemsPanel(QWidget *parent = nullptr);
+
+    QList<Primitive*> getAllPrimitives() const { return geometryItemsList; }
+
+signals:
+    void primitiveIsChecked(const QString &text, Primitive *primitive);
+    void primitivesChanged();       // для авто-пересборки графики
+    void noPrimitiveSelected();     // для очистки панели настроек
+
+public slots:
+    void addPrimitive(const QString &text, const QIcon &icon);
+    void itemIsChecked(QListWidgetItem *current, QListWidgetItem *previous);
+    void changePrimitiveName(QListWidgetItem *item);
+    void updateListWidget();
+    void deletePrimitive(QListWidgetItem *item);
+    void deleteSelectedPrimitive();
+
+private slots:
+    void showContextMenu(const QPoint &pos);
+
+private:
+    QListWidget *itemsListWidget;
+    QList<Primitive*> geometryItemsList;
+
+    void setupUI();
+    void setupContextMenu();
+};
+
+#endif // ITEMSPANEL_H
