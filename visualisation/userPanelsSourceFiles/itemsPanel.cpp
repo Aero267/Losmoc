@@ -134,6 +134,7 @@ void ItemsPanel::addPrimitive(const QString &text, const QIcon &icon){
             if (geometryItemsList[i]->getClassType() == "Квадрат")
                 primitiveCount++;
         Square *square = new Square(QString("Квадрат %1").arg(primitiveCount+1));
+        square->setRole(Primitive::Role::Domain); // по умолчанию — расчётная область
         geometryItemsList.append(square);
         QListWidgetItem *item = new QListWidgetItem(icon, square->getLabel());
         item->setFlags(Qt::ItemIsEditable | Qt::ItemIsEnabled | Qt::ItemIsSelectable);
@@ -145,6 +146,7 @@ void ItemsPanel::addPrimitive(const QString &text, const QIcon &icon){
             if (geometryItemsList[i]->getClassType() == "Прямоугольник")
                 primitiveCount++;
         Rectangle *rectangle = new Rectangle(QString("Прямоугольник %1").arg(primitiveCount+1));
+        rectangle->setRole(Primitive::Role::Domain); // по умолчанию — расчётная область
         geometryItemsList.append(rectangle);
         QListWidgetItem *item = new QListWidgetItem(icon, rectangle->getLabel());
         item->setFlags(Qt::ItemIsEditable | Qt::ItemIsEnabled | Qt::ItemIsSelectable);
@@ -156,6 +158,7 @@ void ItemsPanel::addPrimitive(const QString &text, const QIcon &icon){
             if (geometryItemsList[i]->getClassType() == "Круг")
                 primitiveCount++;
         Circle *circle = new Circle(QString("Круг %1").arg(primitiveCount+1));
+        circle->setRole(Primitive::Role::Body); // по умолчанию — тело, вырезается из сетки
         geometryItemsList.append(circle);
         QListWidgetItem *item = new QListWidgetItem(icon, circle->getLabel());
         item->setFlags(Qt::ItemIsEditable | Qt::ItemIsEnabled | Qt::ItemIsSelectable);
@@ -167,6 +170,7 @@ void ItemsPanel::addPrimitive(const QString &text, const QIcon &icon){
             if (geometryItemsList[i]->getClassType() == "Линия")
                 primitiveCount++;
         Line *line = new Line(QString("Линия %1").arg(primitiveCount+1));
+        line->setRole(Primitive::Role::BoundaryLine);
         geometryItemsList.append(line);
         QListWidgetItem *item = new QListWidgetItem(icon, line->getLabel());
         item->setFlags(Qt::ItemIsEditable | Qt::ItemIsEnabled | Qt::ItemIsSelectable);

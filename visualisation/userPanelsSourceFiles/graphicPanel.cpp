@@ -49,7 +49,93 @@ void GraphicPanel::buildAll(const QList<Primitive*> &primitives) {
         else qDebug() << "GraphicPanel: тип не поддержан:" << type;
     }
 
+    // Mesh-слой поверх геометрии (если сетка построена)
+    if (meshVisible && !currentMesh.isEmpty())
+        drawMeshItems(currentMesh, meshShowNodes, meshShowCells);
+
     fitViewToItems();
+}
+
+// ------------------------------------------------------------------- MESH
+
+void GraphicPanel::showMesh(const MeshData &mesh, bool showNodes, bool showCells) {
+    currentMesh = mesh;
+    meshVisible = !mesh.isEmpty();
+    meshShowNodes = showNodes;
+    meshShowCells = showCells;
+
+    // Пересобираем сцену целиком (геометрия + сетка).
+    // Список примитивов нам неизвестен — просим пересборку через сигнал
+    // MainWindow -> buildAll(primitives), который сам вызовет drawMeshItems.
+    emit meshDisplayRequested();
+}
+
+void GraphicPanel::clearMesh() {
+    currentMesh.clear();
+    meshVisible = false;
+    emit meshDisplayRequested();
+}
+
+void GraphicPanel::drawMeshItems(const MeshData &mesh, bool showNodes, bool showCells) {
+    if (mesh.isEmpty()) return;
+
+    const int nx = mesh.nx, ny = mesh.ny;
+    const double yFlip = -1.0;  // физическая Y вверх -> scene Y вниз
+
+    // --- линии сетки одним QPainterPath (быстро даже на сотнях тысяч рёбер) ---
+    if (showCells) {
+        QPainterPath gridPath;
+        // вертикальные линии вдоль столбцов узлов
+        for (int i = 0; i < nx; ++i) {
+            const double x = mesh.nodes[i].x();
+            gridPath.moveTo(x, yFlip * mesh.ymin);
+            gridPath.lineTo(x, yFlip * mesh.ymax);
+        }
+        // горизонтальные
+        for (int j = 0; j < ny; ++j) {
+            const double y = yFlip * mesh.nodes[j * nx].y();
+            gridPath.moveTo(mesh.xmin, y);
+            gridPath.lineTo(mesh.xmax, y);
+        }
+        QGraphicsPathItem *gi = new QGraphicsPathItem(gridPath);
+        QPen pen(QColor(80, 80, 80, 120));
+        pen.setCosmetic(true);
+        gi->setPen(pen);
+        gi->setBrush(Qt::NoBrush);
+        gi->setZValue(5);
+        scene->addItem(gi);
+    }
+
+    // --- узлы: активные рисуем точками, удалённые — крестиками/серыми ---
+    if (showNodes) {
+        const double r = qMax((mesh.xmax - mesh.xmin) / qMax(nx - 1, 1),
+                              (mesh.ymax - mesh.ymin) / qMax(ny - 1, 1)) * 0.06;
+
+        QPainterPath activePath, removedPath;
+        for (int k = 0; k < mesh.nodes.size(); ++k) {
+            const QPointF &pt = mesh.nodes[k];
+            const QRectF dot(pt.x() - r, yFlip * pt.y() - r, 2 * r, 2 * r);
+            if (mesh.nodeMask.value(k, 1))
+                activePath.addEllipse(dot);
+            else
+                removedPath.addEllipse(dot);
+        }
+
+        if (!activePath.isEmpty()) {
+            QGraphicsPathItem *ai = new QGraphicsPathItem(activePath);
+            ai->setPen(Qt::NoPen);
+            ai->setBrush(QColor(0, 90, 200));
+            ai->setZValue(6);
+            scene->addItem(ai);
+        }
+        if (!removedPath.isEmpty()) {
+            QGraphicsPathItem *ri = new QGraphicsPathItem(removedPath);
+            ri->setPen(Qt::NoPen);
+            ri->setBrush(QColor(220, 60, 60, 140));
+            ri->setZValue(6);
+            scene->addItem(ri);
+        }
+    }
 }
 
 void GraphicPanel::fitViewToItems() {

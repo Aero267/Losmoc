@@ -8,6 +8,9 @@
 #include "visualisation\\userPanelsHeaderFiles\\menuPanel.h"
 #include "visualisation\\userPanelsHeaderFiles\\settingsPanel.h"
 #include "visualisation\\userPanelsHeaderFiles\\itemsPanel.h"
+#include "visualisation\\userPanelsHeaderFiles\\meshPanel.h"
+#include "logic\\meshModule\\header\\CartesianMeshGenerator.h"
+#include "logic\\io\\header\\MeshExporter.h"
 
 #include <QMainWindow>
 #include <QApplication>
@@ -43,6 +46,15 @@ private:
 
     SettingsPanel *settings;
     ItemsPanel *itemsPanel;
+    MeshPanel *meshPanel;
+
+    CartesianMeshGenerator *meshGenerator;
+    MeshExporter *meshExporter;
+    MeshData currentMeshData;
+
+    void buildMesh(const MeshParams &params);
+    void removeMesh();
+    void exportMesh();
 
     void createToolBars();
     void createMenu();

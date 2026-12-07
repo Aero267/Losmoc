@@ -30,3 +30,7 @@ void LogPanel::setupUI(){
     logRightWindowGridLayout->addWidget(logButtonRightWindow, 0, 1);
     logRightWindowGridLayout->addWidget(logTextEditRightWindow, 1, 0, 1, 8);
 }
+void LogPanel::appendLog(const QString &message)
+{
+    logTextEditRightWindow->append(message);
+}
