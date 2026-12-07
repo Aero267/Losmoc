@@ -69,6 +69,21 @@ void SettingsPanel::changeLabelPrimitiveOnListWidget(const QString &text){
     emit labelOfPrimitiveIsChanged();
 }
 
+
+static void addRoleRow(QGridLayout *layout, QGroupBox *box, int row, Primitive *primitive)
+{
+    QLabel *roleLabel = new QLabel("Роль в сетке:", box);
+    QComboBox *roleComboBox = new QComboBox(box);
+    roleComboBox->addItem("Область расчёта");
+    roleComboBox->addItem("Тело");
+    roleComboBox->addItem("Линия/граница");
+    roleComboBox->setCurrentText(primitive->roleToString());
+    layout->addWidget(roleLabel, row, 0);
+    layout->addWidget(roleComboBox, row, 1);
+    QObject::connect(roleComboBox, &QComboBox::currentTextChanged,
+                     primitive, &Primitive::setRoleFromString);
+}
+
 void SettingsPanel::addSquarePrimitiveSettings(Primitive *primitive){
 
     clearGroupBox();
@@ -135,6 +150,8 @@ void SettingsPanel::addSquarePrimitiveSettings(Primitive *primitive){
     connect(objectPositionXLineEdit, &QDoubleSpinBox::valueChanged, square, &Square::setX);
     connect(objectPositionYLineEdit, &QDoubleSpinBox::valueChanged, square, &Square::setY);
     connect(rotationValueLineEdit, &QDoubleSpinBox::valueChanged, square, &Square::setRotation);
+
+    addRoleRow(groupBoxLayout, groupBox, 8, square);
 
     //Обработка кнопки Построить геометрию для раздела settings у примитивов
     connect(buildButton, &QPushButton::clicked, this, &SettingsPanel::buildAllRequested);
@@ -211,7 +228,8 @@ void SettingsPanel::addRectanglePrimitiveSettings(Primitive *primitive){
     connect(objectPositionXDoubleSpinBox, &QDoubleSpinBox::valueChanged, rectangle, &Rectangle::setX);
     connect(objectPositionYDoubleSpinBox, &QDoubleSpinBox::valueChanged, rectangle, &Rectangle::setY);
     connect(rotationValueDoubleSpinBox, &QDoubleSpinBox::valueChanged, rectangle, &Rectangle::setRotation);
-    //connect(buildButton, &QPushButton::);
+
+    addRoleRow(groupBoxLayout, groupBox, 9, rectangle);
 
     //Обработка кнопки Построить геометрию для раздела settings у примитивов
     connect(buildButton, &QPushButton::clicked, this, &SettingsPanel::buildAllRequested);
@@ -290,6 +308,8 @@ void SettingsPanel::addCirclePrimitiveSettings(Primitive *primitive){
     connect(objectPositionYDoubleSpinBox, &QDoubleSpinBox::valueChanged, circle, &Circle::setY);
     connect(rotationValueDoubleSpinBox, &QDoubleSpinBox::valueChanged, circle, &Circle::setRotation);
 
+    addRoleRow(groupBoxLayout, groupBox, 9, circle);
+
     //Обработка кнопки Построить геометрию для раздела settings у примитивов
     connect(buildButton, &QPushButton::clicked, this, &SettingsPanel::buildAllRequested);
 }
@@ -343,6 +363,8 @@ void SettingsPanel::addLinePrimitiveSettings(Primitive *primitive){
     connect(startPointYDoubleSpinBox, &QDoubleSpinBox::valueChanged, line, &Line::setStartPointY);
     connect(endPointXDoubleSpinBox, &QDoubleSpinBox::valueChanged, line, &Line::setEndPointX);
     connect(endPointYDoubleSpinBox, &QDoubleSpinBox::valueChanged, line, &Line::setEndPointY);
+
+    addRoleRow(groupBoxLayout, groupBox, 6, line);
 
     //Обработка кнопки Построить геометрию для раздела settings у примитивов
     connect(buildButton, &QPushButton::clicked, this, &SettingsPanel::buildAllRequested);
